@@ -44,7 +44,53 @@ const messageSocket = (io) => {
         }
       });
 
-      // 5. Listen for incoming messages
+      // 5. Typing indicator
+      socket.on("typing", (data) => {
+        try {
+          const { receiverId } = data || {};
+
+          const uuidRegex =
+            /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+          if (!uuidRegex.test(receiverId || "") || receiverId === userId) {
+            return;
+          }
+
+          // Notify receiver
+          socket.to(`user_${receiverId}`).emit("typing", {
+            userId,
+          });
+
+          console.log(`User ${userId} is typing to ${receiverId}`);
+        } catch (error) {
+          console.error("Typing event error:", error);
+        }
+      });
+
+      // 6. Stop typing indicator
+      socket.on("stop_typing", (data) => {
+        try {
+          const { receiverId } = data || {};
+
+          const uuidRegex =
+            /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+          if (!uuidRegex.test(receiverId || "") || receiverId === userId) {
+            return;
+          }
+
+          // Notify receiver
+          socket.to(`user_${receiverId}`).emit("stop_typing", {
+            userId,
+          });
+
+          console.log(`User ${userId} stopped typing to ${receiverId}`);
+        } catch (error) {
+          console.error("Stop typing event error:", error);
+        }
+      });
+
+      // 7. Listen for incoming messages
       socket.on("send_message", async (data, callback) => {
         try {
           const { receiverId, content } = data || {};
@@ -124,7 +170,7 @@ const messageSocket = (io) => {
         }
       });
 
-      // 6. Deliver pending messages when user connects
+      // 8. Deliver pending messages when user connects
       const pendingMessages = await getUndeliveredMessages(userId);
 
       if (pendingMessages.length > 0) {
@@ -145,7 +191,7 @@ const messageSocket = (io) => {
         console.log("No pending messages for:", userId);
       }
 
-      // 7. Handle disconnection
+      // 9. Handle disconnection
       socket.on("disconnect", async () => {
         try {
           const remainingSockets = await io.in(userRoom).fetchSockets();
