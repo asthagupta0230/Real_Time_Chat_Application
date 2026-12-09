@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: "DM Sans", sans-serif;
+  color: #202b28;
+  background: #f4f5f1;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-size: 14px;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 360px; min-height: 100vh; }
+button, input, textarea { font: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+::selection { background: #d8e9d9; color: #173f34; }
+
+.app-shell {
+  height: 100dvh;
+  min-height: 600px;
+  min-width: 360px;
+  overflow: hidden;
+  background: #f4f5f1;
+}
+
+.soft-scroll::-webkit-scrollbar { width: 6px; }
+.soft-scroll::-webkit-scrollbar-thumb { background: #d9ddd5; border-radius: 10px; }
+.soft-scroll::-webkit-scrollbar-track { background: transparent; }
+
+.chat-wallpaper {
+  background-color: #f7f8f5;
+  background-image: radial-gradient(#e5e9e1 0.7px, transparent 0.7px);
+  background-size: 18px 18px;
+}
+
+.message-in {
+  border: 1px solid rgba(225, 229, 221, .86);
+  border-radius: 4px 16px 16px 16px;
+  box-shadow: 0 3px 10px rgba(34, 48, 41, .035);
+}
+
+.message-out {
+  border: 1px solid rgba(23, 107, 87, .9);
+  border-radius: 16px 4px 16px 16px;
+  box-shadow: 0 4px 12px rgba(23, 107, 87, .11);
+}
+
+.avatar-ring { box-shadow: 0 0 0 2px #fff; }
+.focus-ring:focus-visible { outline: 3px solid rgba(25, 111, 89, .32); outline-offset: 2px; }
+
+@media (max-width: 1100px) {
+  .details-panel { display: none; }
+}
+
+@media (max-width: 760px) {
+  .app-shell { min-height: 560px; }
+  .nav-rail { display: none; }
+  .conversation-sidebar { width: 100% !important; }
+  .chat-main { display: none; }
+  .conversation-sidebar.mobile-hidden { display: none; }
+  .chat-main.mobile-visible { display: flex; width: 100%; }
+  .mobile-back { display: inline-flex !important; }
+}
+
+@media (min-width: 761px) {
+  .mobile-back { display: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

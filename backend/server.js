@@ -12,6 +12,7 @@ const { connectRedis } = require("./config/redis");
 
 const authRoutes = require("./routes/authRoutes");
 const messageRoutes = require("./routes/messageRoutes");
+const userRoutes = require("./routes/userRoutes");
 const socketAuth = require("./middleware/socketAuth");
 const messageSocket = require("./sockets/messageSocket");
 
@@ -34,6 +35,7 @@ app.use(express.json());
 // 2. API routes
 app.use("/api/auth", authRoutes);
 app.use("/api/messages", messageRoutes);
+app.use("/api/users", userRoutes);
 
 app.get("/", (req, res) => {
   res.json({

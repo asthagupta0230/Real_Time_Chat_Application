@@ -6,10 +6,21 @@ const pool = require("../config/db");
 
 const saveMessage = async (senderId, receiverId, content) => {
   const result = await pool.query(
-    `INSERT INTO messages (sender_id, receiver_id, content)
-     VALUES ($1, $2, $3)
-     RETURNING id, sender_id, receiver_id, content,
-               created_at, is_delivered`,
+    `WITH inserted_message AS (
+       INSERT INTO messages (sender_id, receiver_id, content)
+       VALUES ($1, $2, $3)
+       RETURNING id, sender_id, receiver_id, content,
+                 created_at, is_delivered
+     )
+     SELECT inserted_message.id,
+            inserted_message.sender_id,
+            inserted_message.receiver_id,
+            inserted_message.content,
+            inserted_message.created_at,
+            inserted_message.is_delivered,
+            sender.username AS sender_username
+     FROM inserted_message
+     JOIN users AS sender ON sender.id = inserted_message.sender_id`,
     [senderId, receiverId, content],
   );
 
@@ -26,14 +37,16 @@ const getMessages = async (req, res) => {
     const currentUserId = req.user.userId;
 
     const result = await pool.query(
-      `SELECT id, sender_id, receiver_id, content,
-              created_at, is_delivered
+      `SELECT messages.id, messages.sender_id, messages.receiver_id,
+              messages.content, messages.created_at, messages.is_delivered,
+              sender.username AS sender_username
        FROM messages
+       JOIN users AS sender ON sender.id = messages.sender_id
        WHERE
-         (sender_id = $1 AND receiver_id = $2)
+         (messages.sender_id = $1 AND messages.receiver_id = $2)
          OR
-         (sender_id = $2 AND receiver_id = $1)
-       ORDER BY created_at ASC`,
+         (messages.sender_id = $2 AND messages.receiver_id = $1)
+       ORDER BY messages.created_at ASC`,
       [currentUserId, userId],
     );
 
@@ -58,11 +71,14 @@ const getMessages = async (req, res) => {
 
 const getUndeliveredMessages = async (userId) => {
   const result = await pool.query(
-    `SELECT id, sender_id, receiver_id, content, created_at
+    `SELECT messages.id, messages.sender_id, messages.receiver_id,
+            messages.content, messages.created_at,
+            sender.username AS sender_username
      FROM messages
-     WHERE receiver_id = $1
-     AND is_delivered = false
-     ORDER BY created_at ASC`,
+     JOIN users AS sender ON sender.id = messages.sender_id
+     WHERE messages.receiver_id = $1
+     AND messages.is_delivered = false
+     ORDER BY messages.created_at ASC`,
     [userId],
   );
 
