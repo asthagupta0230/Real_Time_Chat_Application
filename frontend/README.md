@@ -1,6 +1,6 @@
 # Still frontend
 
-React and Tailwind client for the existing chat backend. The backend files remain unchanged.
+React and Tailwind client for the chat backend.
 
 ## Run locally
 
@@ -9,6 +9,11 @@ React and Tailwind client for the existing chat backend. The backend files remai
 3. Run `npm install` and `npm run dev` from this folder. Vite uses port `5173`, matching the backend's default client origin.
 
 ## Backend integration
+
+The backend creates the required PostgreSQL `users` and `messages` tables when it starts.
+On Render, configure `DATABASE_URL`, `REDIS_URL`, `JWT_SECRET`, and `CLIENT_URL` on the
+backend service. Set the frontend's `VITE_API_URL` to the backend's public URL and
+`CLIENT_URL` to the frontend's deployed origin.
 
 - Account creation and sign-in use `POST /api/auth/register` and `POST /api/auth/login`.
 - Contact names resolve through authenticated `GET /api/users/:userId`, which returns only the user's ID and username.

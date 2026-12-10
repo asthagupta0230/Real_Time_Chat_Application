@@ -1,4 +1,6 @@
 require("dotenv").config();
+const fs = require("fs");
+const path = require("path");
 const { createAdapter } = require("@socket.io/redis-adapter");
 const { pubClient, subClient } = require("./config/redis");
 const express = require("express");
@@ -64,6 +66,9 @@ const startServer = async () => {
   try {
     // PostgreSQL connection
     await pool.query("SELECT NOW()");
+    await pool.query(
+      fs.readFileSync(path.join(__dirname, "config", "schema.sql"), "utf8"),
+    );
     console.log("PostgreSQL connected successfully!");
 
     // Connect Redis clients
