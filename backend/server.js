@@ -7,6 +7,7 @@ const express = require("express");
 const http = require("http");
 const helmet = require("helmet");
 const cors = require("cors");
+const rateLimit = require("express-rate-limit");
 const { Server } = require("socket.io");
 
 const pool = require("./config/db");
@@ -24,18 +25,23 @@ const server = http.createServer(app);
 // 1. Express middleware
 app.use(helmet());
 
+const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:5173").split(",").map((origin) => origin.trim());
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || "http://localhost:5173",
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+      return callback(new Error("Origin not allowed by CORS"));
+    },
     methods: ["GET", "POST", "PUT", "DELETE"],
     credentials: true,
   }),
 );
 
-app.use(express.json());
+app.use(express.json({ limit: "32kb" }));
 
 // 2. API routes
-app.use("/api/auth", authRoutes);
+const authLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 30, standardHeaders: "draft-8", legacyHeaders: false, message: { success: false, message: "Too many authentication attempts. Try again later." } });
+app.use("/api/auth", authLimiter, authRoutes);
 app.use("/api/messages", messageRoutes);
 app.use("/api/users", userRoutes);
 
@@ -48,7 +54,7 @@ app.get("/", (req, res) => {
 // 3. Socket.IO setup
 const io = new Server(server, {
   cors: {
-    origin: process.env.CLIENT_URL || "http://localhost:5173",
+    origin: allowedOrigins,
     methods: ["GET", "POST"],
     credentials: true,
   },

@@ -1,4 +1,5 @@
 const pool = require("../config/db");
+const { redisClient } = require("../config/redis");
 
 const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -27,9 +28,11 @@ const getUserById = async (req, res) => {
       });
     }
 
+    const isOnline = await redisClient.sIsMember("online_users", userId).catch(() => false);
+    const lastSeen = isOnline ? null : await redisClient.get(`last_seen:${userId}`).catch(() => null);
     return res.status(200).json({
       success: true,
-      user: result.rows[0],
+      user: { ...result.rows[0], is_online: isOnline, last_seen: lastSeen },
     });
   } catch (error) {
     console.error("Get user error:", error);

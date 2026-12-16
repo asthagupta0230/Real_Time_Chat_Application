@@ -5,6 +5,7 @@ const jwt = require("jsonwebtoken");
 const registerUser = async (req, res) => {
   try {
     const { username, email, password } = req.body || {};
+    const normalizedEmail = typeof email === "string" ? email.trim().toLowerCase() : "";
 
     // 1. Validate input
     if (
@@ -12,12 +13,16 @@ const registerUser = async (req, res) => {
       typeof email !== "string" ||
       typeof password !== "string" ||
       !username.trim() ||
-      !email.trim() ||
+      !normalizedEmail ||
       !password
     ) {
       return res.status(400).json({
         message: "All fields are required",
       });
+    }
+
+    if (username.trim().length > 60 || normalizedEmail.length > 255 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+      return res.status(400).json({ message: "Enter a valid username and email address" });
     }
 
     if (password.length < 8) {
@@ -29,7 +34,7 @@ const registerUser = async (req, res) => {
     // 2. Check if email already exists
     const existingUser = await pool.query(
       "SELECT id FROM users WHERE email = $1",
-      [email],
+      [normalizedEmail],
     );
 
     if (existingUser.rows.length > 0) {
@@ -46,7 +51,7 @@ const registerUser = async (req, res) => {
       `INSERT INTO users (username, email, password_hash)
        VALUES ($1, $2, $3)
        RETURNING id, username, email, created_at`,
-      [username, email, hashedPassword],
+      [username.trim(), normalizedEmail, hashedPassword],
     );
 
     return res.status(201).json({
@@ -54,23 +59,22 @@ const registerUser = async (req, res) => {
       user: result.rows[0],
     });
   } catch (error) {
+    if (error.code === "23505") return res.status(409).json({ message: "Email already registered" });
     console.error("Registration error:", error);
-
-    return res.status(500).json({
-      message: "Internal server error",
-    });
+    return res.status(500).json({ message: "Internal server error" });
   }
 };
 
 const loginUser = async (req, res) => {
   try {
     const { email, password } = req.body || {};
+    const normalizedEmail = typeof email === "string" ? email.trim().toLowerCase() : "";
 
     // 1. Validate input
     if (
       typeof email !== "string" ||
       typeof password !== "string" ||
-      !email.trim() ||
+      !normalizedEmail ||
       !password
     ) {
       return res.status(400).json({
@@ -79,9 +83,7 @@ const loginUser = async (req, res) => {
     }
 
     // 2. Find user in database
-    const result = await pool.query("SELECT * FROM users WHERE email = $1", [
-      email,
-    ]);
+    const result = await pool.query("SELECT * FROM users WHERE email = $1", [normalizedEmail]);
 
     if (result.rows.length === 0) {
       return res.status(401).json({
