@@ -3,9 +3,28 @@
 @tailwind utilities;
 
 :root {
-  font-family: "DM Sans", sans-serif;
-  color: #202b28;
-  background: #f4f5f1;
+  --navy-950: #24251f;
+  --navy-900: #303128;
+  --blue-600: #bb6041;
+  --blue-500: #c96d4d;
+  --blue-100: #f4e7df;
+  --surface: #ffffff;
+  --canvas: #f2eee5;
+  --message-area: #f8f5ed;
+  --text-strong: #292a24;
+  --text: #62645a;
+  --text-muted: #929386;
+  --border: #e7e1d5;
+  --green: #718b62;
+  --shadow-sm: 0 4px 18px rgba(31, 42, 70, .06);
+  --shadow-md: 0 16px 44px rgba(31, 42, 70, .12);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --transition: 180ms ease;
+  font-family: "Instrument Sans", "Segoe UI", sans-serif;
+  color: var(--text-strong);
+  background: var(--canvas);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;

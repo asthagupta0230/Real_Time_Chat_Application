@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowRight, Check, LockKeyhole, MessageCircle, Sparkles } from "lucide-react";
+import { ArrowRight, Check, Eye, EyeOff, LockKeyhole, ShieldCheck } from "lucide-react";
 
 export default function AuthScreen({ onLogin, onRegister }) {
   const [mode, setMode] = useState("login");
@@ -9,6 +9,7 @@ export default function AuthScreen({ onLogin, onRegister }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
 
   const submit = async (event) => {
     event.preventDefault();
@@ -35,14 +36,15 @@ export default function AuthScreen({ onLogin, onRegister }) {
     setMode(nextMode);
     setError("");
     setNotice("");
+    setShowPassword(false);
   };
 
   return (
     <main className="auth-screen">
-      <div className="auth-card">
+      <section className="auth-card">
         <div className="auth-brand">
-          <span className="auth-brand-mark"><MessageCircle size={22} strokeWidth={2.3} /><Sparkles size={9} fill="currentColor" /></span>
-          <span>Still</span>
+          <span className="auth-brand-mark"><span>ST</span></span>
+          <span>Still <small>private chat</small></span>
         </div>
         <div className="auth-intro">
           <p className="auth-eyebrow"><span /> A quieter kind of chat</p>
@@ -61,7 +63,12 @@ export default function AuthScreen({ onLogin, onRegister }) {
           </label>
           <label className="auth-label">
             Password
-            <input type="password" autoComplete={mode === "register" ? "new-password" : "current-password"} value={password} onChange={(event) => setPassword(event.target.value)} placeholder={mode === "register" ? "At least 8 characters" : "Your password"} minLength={mode === "register" ? 8 : undefined} required />
+            <span className="auth-password-wrap">
+              <input type={showPassword ? "text" : "password"} autoComplete={mode === "register" ? "new-password" : "current-password"} value={password} onChange={(event) => setPassword(event.target.value)} placeholder={mode === "register" ? "At least 8 characters" : "Your password"} minLength={mode === "register" ? 8 : undefined} required />
+              <button type="button" className="auth-password-toggle" aria-label={showPassword ? "Hide password" : "Show password"} onClick={() => setShowPassword((visible) => !visible)}>
+                {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+              </button>
+            </span>
           </label>
           {error && <p className="auth-alert" role="alert">{error}</p>}
           {notice && <p className="auth-notice" role="status"><Check size={14} />{notice}</p>}
@@ -78,8 +85,21 @@ export default function AuthScreen({ onLogin, onRegister }) {
           </button>
         </p>
         <div className="auth-footnote"><LockKeyhole size={13} /> Sign in connects to your Still chat server.</div>
-      </div>
-      <div className="auth-side-note"><span>Make room</span><span>for what matters.</span></div>
+      </section>
+      <aside className="auth-feature" aria-label="Product benefits">
+        <div className="auth-feature-top">
+          <div className="auth-feature-mark"><ShieldCheck size={21} /></div>
+          <span>STILL / YOUR SPACE</span>
+        </div>
+        <div className="auth-feature-copy">
+          <p>Better conversations start with space.</p>
+          <span>Direct messages, live presence and a quieter place to reconnect.</span>
+        </div>
+        <div className="auth-feature-footer">
+          <span />
+          One-to-one conversations, made simple
+        </div>
+      </aside>
     </main>
   );
 }

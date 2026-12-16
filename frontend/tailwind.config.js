@@ -4,8 +4,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["DM Sans", "sans-serif"],
-        display: ["Manrope", "sans-serif"],
+        sans: ["Instrument Sans", "sans-serif"],
+        display: ["Newsreader", "serif"],
       },
       colors: {
         ink: "#202b28",

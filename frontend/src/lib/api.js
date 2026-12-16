@@ -35,7 +35,14 @@ export const api = {
   }),
   profile: (token) => request("/api/auth/profile", { token }),
   user: (token, userId) => request(`/api/users/${encodeURIComponent(userId)}`, { token }),
-  messages: (token, userId) => request(`/api/messages/${encodeURIComponent(userId)}`, { token }),
+  messages: (token, userId, options = {}) => {
+    const params = new URLSearchParams();
+    if (options.limit) params.set("limit", String(options.limit));
+    if (options.before) params.set("before", options.before);
+    if (options.beforeId) params.set("beforeId", options.beforeId);
+    const suffix = params.toString() ? `?${params.toString()}` : "";
+    return request(`/api/messages/${encodeURIComponent(userId)}${suffix}`, { token });
+  },
 };
 
 export function toUiMessage(message, currentUserId) {
@@ -49,5 +56,8 @@ export function toUiMessage(message, currentUserId) {
     createdAt: message.created_at || createdAt.toISOString(),
     time: createdAt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
     delivered: Boolean(message.is_delivered),
+    read: Boolean(message.is_read),
+    deliveredAt: message.delivered_at || null,
+    readAt: message.read_at || null,
   };
 }
