@@ -44,12 +44,12 @@ export default function AuthScreen({ onLogin, onRegister }) {
       <section className="auth-card">
         <div className="auth-brand">
           <span className="auth-brand-mark"><span>ST</span></span>
-          <span>Still <small>private chat</small></span>
+          <span>Still <small>messaging</small></span>
         </div>
         <div className="auth-intro">
-          <p className="auth-eyebrow"><span /> A quieter kind of chat</p>
-          <h1>{mode === "register" ? "Make space for good conversations." : "Good to have you back."}</h1>
-          <p>{mode === "register" ? "Create an account to start talking with your people." : "Sign in to pick up where you left off."}</p>
+          <p className="auth-eyebrow"><span /> Direct messaging</p>
+          <h1>{mode === "register" ? "Create your account" : "Welcome back"}</h1>
+          <p>{mode === "register" ? "Set up your account to start messaging." : "Sign in to continue to Still."}</p>
         </div>
 
         <form onSubmit={submit} className="auth-form">
@@ -79,7 +79,7 @@ export default function AuthScreen({ onLogin, onRegister }) {
         </form>
 
         <p className="auth-switch">
-          {mode === "register" ? "Already have an account?" : "New to Still?"}{" "}
+          {mode === "register" ? "Already have an account?" : "Don't have an account?"}{" "}
           <button className="focus-ring" onClick={() => changeMode(mode === "register" ? "login" : "register")}>
             {mode === "register" ? "Sign in" : "Create an account"}
           </button>
@@ -89,15 +89,15 @@ export default function AuthScreen({ onLogin, onRegister }) {
       <aside className="auth-feature" aria-label="Product benefits">
         <div className="auth-feature-top">
           <div className="auth-feature-mark"><ShieldCheck size={21} /></div>
-          <span>STILL / YOUR SPACE</span>
+          <span>STILL / PRIVATE MESSAGING</span>
         </div>
         <div className="auth-feature-copy">
-          <p>Better conversations start with space.</p>
-          <span>Direct messages, live presence and a quieter place to reconnect.</span>
+          <p>Direct messages, all in one place.</p>
+          <span>Send one-to-one messages and see when your contacts are online.</span>
         </div>
         <div className="auth-feature-footer">
           <span />
-          One-to-one conversations, made simple
+          One-to-one messaging
         </div>
       </aside>
     </main>

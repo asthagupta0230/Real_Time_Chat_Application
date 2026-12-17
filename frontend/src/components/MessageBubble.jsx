@@ -9,9 +9,10 @@ export default function MessageBubble({ message, avatar, grouped = false, sender
           <span className="message-sender-name">{senderName}</span>
         )}
         <div className={`message-bubble px-4 py-3 text-[13px] leading-[1.65] ${message.from === "me" ? "message-out bg-moss text-white" : "message-in bg-white text-[#35423b]"}`}>{message.text}</div>
-        <span className="mt-1.5 flex items-center gap-1 px-1 text-[10px] text-[#99a39c]">
-          {message.time}<MessageStatus message={message} />
-        </span>
+        <time className="message-meta" dateTime={message.createdAt}>
+          <span>{message.time}</span>
+          <MessageStatus message={message} />
+        </time>
       </div>
     </div>
   );

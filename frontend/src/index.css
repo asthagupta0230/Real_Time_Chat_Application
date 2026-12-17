@@ -3,28 +3,43 @@
 @tailwind utilities;
 
 :root {
-  --navy-950: #24251f;
-  --navy-900: #303128;
-  --blue-600: #bb6041;
-  --blue-500: #c96d4d;
-  --blue-100: #f4e7df;
-  --surface: #ffffff;
-  --canvas: #f2eee5;
-  --message-area: #f8f5ed;
-  --text-strong: #292a24;
-  --text: #62645a;
-  --text-muted: #929386;
-  --border: #e7e1d5;
-  --green: #718b62;
-  --shadow-sm: 0 4px 18px rgba(31, 42, 70, .06);
-  --shadow-md: 0 16px 44px rgba(31, 42, 70, .12);
+  --app-canvas: #f5f7fa;
+  --app-surface: #ffffff;
+  --app-surface-strong: #ffffff;
+  --app-panel: #f8fafc;
+  --app-text: #17212b;
+  --app-muted: #667585;
+  --app-line: #e2e8ef;
+  --app-accent: #3566c8;
+  --app-accent-strong: #2856ae;
+  --app-accent-soft: #edf3ff;
+  --app-nav: #17212b;
+  --app-message-out: #315eb4;
+  --app-success: #278253;
+  --app-danger: #b54747;
+  --navy-950: var(--app-text);
+  --navy-900: var(--app-nav);
+  --blue-600: var(--app-accent);
+  --blue-500: var(--app-accent-strong);
+  --blue-100: var(--app-accent-soft);
+  --surface: var(--app-surface);
+  --canvas: var(--app-canvas);
+  --message-area: var(--app-panel);
+  --text-strong: var(--app-text);
+  --text: var(--app-text);
+  --text-muted: var(--app-muted);
+  --border: var(--app-line);
+  --green: var(--app-success);
+  --shadow-sm: 0 1px 3px rgba(23, 33, 43, .06);
+  --shadow-md: 0 10px 24px rgba(23, 33, 43, .10);
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 18px;
-  --transition: 180ms ease;
-  font-family: "Instrument Sans", "Segoe UI", sans-serif;
+  --transition: 160ms ease;
+  color-scheme: light;
+  font-family: Inter, "Segoe UI", sans-serif;
   color: var(--text-strong);
-  background: var(--canvas);
+  background: var(--app-canvas);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -34,18 +49,38 @@
   font-size: 14px;
 }
 
+:root[data-theme="midnight"] {
+  --app-canvas: #11161c;
+  --app-surface: #181f27;
+  --app-surface-strong: #1d2630;
+  --app-panel: #141b22;
+  --app-text: #edf2f7;
+  --app-muted: #a0adbb;
+  --app-line: #2b3642;
+  --app-accent: #8eafff;
+  --app-accent-strong: #a7bfff;
+  --app-accent-soft: #242f43;
+  --app-nav: #0e141a;
+  --app-message-out: #385b9a;
+  --app-success: #72c797;
+  --app-danger: #ee9292;
+  color-scheme: dark;
+  color: var(--app-text);
+  background: var(--app-canvas);
+}
+
 * { box-sizing: border-box; }
-body { margin: 0; min-width: 360px; min-height: 100vh; }
+body { margin: 0; min-width: 320px; min-height: 100vh; background: var(--app-canvas); }
 button, input, textarea { font: inherit; }
 button { -webkit-tap-highlight-color: transparent; }
-::selection { background: #d8e9d9; color: #173f34; }
+::selection { background: var(--app-accent-soft); color: var(--app-text); }
 
 .app-shell {
   height: 100dvh;
-  min-height: 600px;
-  min-width: 360px;
+  min-height: 0;
+  min-width: 320px;
   overflow: hidden;
-  background: #f4f5f1;
+  background: var(--app-canvas);
 }
 
 .soft-scroll::-webkit-scrollbar { width: 6px; }
@@ -53,32 +88,27 @@ button { -webkit-tap-highlight-color: transparent; }
 .soft-scroll::-webkit-scrollbar-track { background: transparent; }
 
 .chat-wallpaper {
-  background-color: #f7f8f5;
-  background-image: radial-gradient(#e5e9e1 0.7px, transparent 0.7px);
-  background-size: 18px 18px;
+  background-color: var(--app-panel);
+  background-image: none;
 }
 
-.message-in {
-  border: 1px solid rgba(225, 229, 221, .86);
-  border-radius: 4px 16px 16px 16px;
-  box-shadow: 0 3px 10px rgba(34, 48, 41, .035);
-}
+.message-in { border: 1px solid var(--app-line); border-radius: 12px 12px 12px 4px; box-shadow: none; }
 
 .message-out {
-  border: 1px solid rgba(23, 107, 87, .9);
-  border-radius: 16px 4px 16px 16px;
-  box-shadow: 0 4px 12px rgba(23, 107, 87, .11);
+  border: 1px solid transparent;
+  border-radius: 12px 12px 4px 12px;
+  box-shadow: none;
 }
 
-.avatar-ring { box-shadow: 0 0 0 2px #fff; }
-.focus-ring:focus-visible { outline: 3px solid rgba(25, 111, 89, .32); outline-offset: 2px; }
+.avatar-ring { box-shadow: 0 0 0 2px var(--app-surface); }
+.focus-ring:focus-visible { outline: 3px solid color-mix(in srgb, var(--app-accent) 42%, transparent); outline-offset: 2px; }
 
 @media (max-width: 1100px) {
   .details-panel { display: none; }
 }
 
 @media (max-width: 760px) {
-  .app-shell { min-height: 560px; }
+  .app-shell { min-height: 100dvh; }
   .nav-rail { display: none; }
   .conversation-sidebar { width: 100% !important; }
   .chat-main { display: none; }

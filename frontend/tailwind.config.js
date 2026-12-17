@@ -4,14 +4,14 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["Instrument Sans", "sans-serif"],
-        display: ["Newsreader", "serif"],
+        sans: ["Inter", "Segoe UI", "sans-serif"],
+        display: ["Inter", "Segoe UI", "sans-serif"],
       },
       colors: {
-        ink: "#202b28",
-        moss: "#176b57",
-        mist: "#f4f5f1",
-        line: "#e7e9e3",
+        ink: "var(--app-text)",
+        moss: "var(--app-accent)",
+        mist: "var(--app-canvas)",
+        line: "var(--app-line)",
       },
     },
   },
